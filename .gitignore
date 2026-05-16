@@ -1,0 +1,10 @@
+# Bỏ qua file cấu hình nhạy cảm nếu cần
+# config/database.php
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

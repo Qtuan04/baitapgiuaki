@@ -1,0 +1,587 @@
+/* =============================================
+   assets/style.css - Giao diện chính của project
+   ============================================= */
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ---- Navbar ---- */
+.navbar {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    color: #fff;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar .brand span {
+    font-size: 1.5rem;
+}
+
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+}
+
+.navbar .nav-links a {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.95rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.navbar .nav-links a:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+.navbar .nav-links .btn-logout {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.navbar .nav-links .btn-logout:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.navbar .user-info {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+}
+
+/* ---- Container ---- */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.container-sm {
+    max-width: 480px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* ---- Card ---- */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    padding: 36px 40px;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a73e8;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8f0fe;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---- Form ---- */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #dde1e7;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #333;
+    background: #fafbfc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26,115,232,0.12);
+    background: #fff;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
+    text-decoration: none;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1a73e8, #1557b0);
+    color: #fff;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #34a853, #1e7e34);
+    color: #fff;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #fbbc04, #f09300);
+    color: #fff;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ea4335, #c62828);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #e8eaed;
+    color: #555;
+}
+
+.btn-secondary:hover {
+    background: #dadce0;
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+.btn-full {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 1rem;
+}
+
+/* ---- Alerts ---- */
+.alert {
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.alert-success {
+    background: #e6f4ea;
+    color: #1e7e34;
+    border-left: 4px solid #34a853;
+}
+
+.alert-error {
+    background: #fce8e6;
+    color: #c62828;
+    border-left: 4px solid #ea4335;
+}
+
+.alert-info {
+    background: #e8f0fe;
+    color: #1557b0;
+    border-left: 4px solid #1a73e8;
+}
+
+/* ---- Table ---- */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 10px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 0.93rem;
+}
+
+table thead {
+    background: linear-gradient(135deg, #1a73e8, #1557b0);
+    color: #fff;
+}
+
+table thead th {
+    padding: 13px 16px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+table thead th a {
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+table thead th a:hover {
+    text-decoration: underline;
+}
+
+table tbody tr {
+    border-bottom: 1px solid #f0f2f5;
+    transition: background 0.15s;
+}
+
+table tbody tr:hover {
+    background: #f8f9ff;
+}
+
+table tbody td {
+    padding: 12px 16px;
+    vertical-align: middle;
+}
+
+table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.td-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---- Search & Filter Bar ---- */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.search-form input {
+    padding: 9px 14px;
+    border: 1.5px solid #dde1e7;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    outline: none;
+    min-width: 200px;
+    transition: border-color 0.2s;
+}
+
+.search-form input:focus {
+    border-color: #1a73e8;
+}
+
+.search-form select {
+    padding: 9px 12px;
+    border: 1.5px solid #dde1e7;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    outline: none;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* ---- Pagination ---- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.pagination a,
+.pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+    border: 1.5px solid #dde1e7;
+    color: #555;
+    background: #fff;
+}
+
+.pagination a:hover {
+    background: #e8f0fe;
+    border-color: #1a73e8;
+    color: #1a73e8;
+}
+
+.pagination .active {
+    background: #1a73e8;
+    border-color: #1a73e8;
+    color: #fff;
+}
+
+.pagination .disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---- Page Header ---- */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.page-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a73e8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---- Auth Pages ---- */
+.auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-header .logo {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.auth-header h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1a73e8;
+}
+
+.auth-header p {
+    color: #888;
+    font-size: 0.92rem;
+    margin-top: 4px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.auth-footer a {
+    color: #1a73e8;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ---- Init Page ---- */
+.init-box {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.init-box .init-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+}
+
+.init-box h1 {
+    font-size: 1.6rem;
+    color: #1a73e8;
+    margin-bottom: 10px;
+}
+
+.init-box p {
+    color: #666;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* ---- Price ---- */
+.price {
+    font-weight: 700;
+    color: #1e7e34;
+}
+
+/* ---- Empty State ---- */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #aaa;
+}
+
+.empty-state .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    font-size: 1rem;
+}
+
+/* ---- Badge ---- */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-info {
+    background: #e8f0fe;
+    color: #1557b0;
+}
+
+/* ---- Divider ---- */
+.divider {
+    border: none;
+    border-top: 1px solid #e8eaed;
+    margin: 20px 0;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 16px;
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        gap: 8px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .card {
+        padding: 24px 20px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form input,
+    .search-form select {
+        width: 100%;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    table thead th,
+    table tbody td {
+        padding: 10px 10px;
+    }
+
+    .td-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-sm {
+        margin: 20px auto;
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+    }
+}
